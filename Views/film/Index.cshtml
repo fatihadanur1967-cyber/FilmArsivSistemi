@@ -1,0 +1,52 @@
+﻿@model IEnumerable<FilmArsiv.Models.Film>
+
+@{
+    ViewData["Title"] = "Film Arşivi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🎬 Film Arşiv Sistemi</h2>
+        <a asp-action="Create" class="btn btn-primary">➕ Yeni Film Ekle</a>
+    </div>
+
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Afiş</th>
+                <th>Film Adı</th>
+                <th>Tür</th>
+                <th>Yönetmen</th>
+                <th>Yayın Yılı</th>
+                <th>Puan</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.AfisYolu))
+                        {
+                            <img src="~/images/@item.AfisYolu" width="60" height="85" class="rounded shadow-sm" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">Afiş Yok</span>
+                        }
+                    </td>
+                    <td><strong>@item.FilmAdi</strong></td>
+                    <td><span class="badge bg-secondary">@item.Tur</span></td>
+                    <td>@item.Yonetmen</td>
+                    <td>@item.YayinYili</td>
+                    <td><span class="badge bg-warning text-dark">⭐ @item.Puan/10</span></td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">✏️ Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('Bu filmi silmek istediğinize emin misiniz?')">🗑️ Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
